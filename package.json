@@ -1,0 +1,37 @@
+{
+  "name": "guineenew",
+  "version": "1.0.0",
+  "main": "index.js",
+  "dependencies": {
+    "@react-native-async-storage/async-storage": "^2.2.0",
+    "@react-navigation/bottom-tabs": "^7.4.7",
+    "@react-navigation/native": "^7.1.17",
+    "@react-navigation/native-stack": "^7.3.26",
+    "axios": "^1.11.0",
+    "expo": "~54.0.0",
+    "expo-image": "^3.0.10",
+    "expo-status-bar": "~3.0.9",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-native": "0.81.5",
+    "react-native-safe-area-context": "~5.6.0",
+    "react-native-screens": "~4.16.0",
+    "react-native-web": "^0.21.2",
+    "zustand": "^5.0.8"
+  },
+  "scripts": {
+    "start": "node node_modules/expo/bin/cli start",
+    "start:lan": "node node_modules/expo/bin/cli start --lan --port 8081",
+    "start:tunnel": "node node_modules/expo/bin/cli start --tunnel --port 8081",
+    "start:web": "node node_modules/expo/bin/cli start --web --port 8081",
+    "export:web": "node node_modules/expo/bin/cli export --platform web",
+    "deploy:cloudflare": "wrangler pages deploy dist --project-name news-mobile-expo",
+    "android": "node node_modules/expo/bin/cli start --android",
+    "ios": "node node_modules/expo/bin/cli start --ios",
+    "web": "node node_modules/expo/bin/cli start --web"
+  },
+  "private": true,
+  "devDependencies": {
+    "babel-preset-expo": "~54.0.0"
+  }
+}

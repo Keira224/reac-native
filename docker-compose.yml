@@ -1,0 +1,20 @@
+services:
+  expo:
+    image: node:22-alpine
+    working_dir: /app
+    command: npm run start:lan
+    environment:
+      EXPO_NO_TELEMETRY: "1"
+      CHOKIDAR_USEPOLLING: "1"
+      WATCHPACK_POLLING: "true"
+      EXPO_DEVTOOLS_LISTEN_ADDRESS: "0.0.0.0"
+      REACT_NATIVE_PACKAGER_HOSTNAME: ${REACT_NATIVE_PACKAGER_HOSTNAME:-localhost}
+    ports:
+      - "8081:8081"
+      - "19000:19000"
+      - "19001:19001"
+      - "19002:19002"
+    volumes:
+      - .:/app
+    stdin_open: true
+    tty: true

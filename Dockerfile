@@ -1,0 +1,17 @@
+FROM node:22.20.0-alpine
+
+WORKDIR /app
+
+ENV EXPO_NO_TELEMETRY=1
+ENV CHOKIDAR_USEPOLLING=1
+ENV WATCHPACK_POLLING=true
+ENV EXPO_DEVTOOLS_LISTEN_ADDRESS=0.0.0.0
+
+COPY package*.json ./
+RUN npm install --no-audit --no-fund
+
+COPY . .
+
+EXPOSE 8081 19000 19001 19002
+
+CMD ["npm", "run", "start:lan"]
